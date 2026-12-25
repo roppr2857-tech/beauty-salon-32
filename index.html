@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Студия 32 — салон красоты в Клинцах. Стрижки, окрашивание, ногтевой сервис, брови и макияж. ул. Гагарина, 70.">
+  <title>Beauty Salon 32</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbf7f4;
+      --bg-warm: #f3ece7;
+      --ink: #2a2422;
+      --muted: #6f6662;
+      --line: #e6ddd7;
+      --rose: #c9a39a;
+      --rose-deep: #b4877c;
+      --gold: #c8b08a;
+      --paper: #fffaf7;
+      --accent: #c9a39a;
+      --accent-soft: #f2e6e2;
+      --shadow: 0 12px 40px rgba(42,36,34,0.08);
+      --radius: 4px;
+      --transition: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    body.theme-gold { --accent:#c8b08a; --accent-soft:#f5efe4; --rose-deep:#b09262; }
+    body.theme-lilac { --accent:#b8a7c4; --accent-soft:#f0ebf4; --rose-deep:#9a86aa; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Manrope', -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 28px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(251,247,244,0.88);
+      backdrop-filter: saturate(120%) blur(14px);
+      -webkit-backdrop-filter: saturate(120%) blur(14px);
+      border-bottom: 1px solid rgba(230,221,215,0.7);
+      transition: box-shadow var(--transition);
+    }
+    .site-header.scrolled { box-shadow: 0 4px 24px rgba(42,36,34,0.06); }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--ink);
+    }
+    .brand-mark {
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+    .brand-mark span { color: var(--rose-deep); }
+    .brand-sub {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: none;
+    }
+    @media (min-width: 900px) { .brand-sub { display: inline; } }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .nav a {
+      color: var(--muted);
+      position: relative;
+      padding: 6px 0;
+      transition: color var(--transition);
+    }
+    .nav a:hover { color: var(--ink); }
+    .nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .nav a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      padding: 12px 22px !important;
+      border: 1px solid var(--ink);
+      color: var(--ink) !important;
+      margin-left: 10px;
+      transition: background var(--transition), color var(--transition);
+    }
+    .nav-cta:hover { background: var(--ink); color: #fbf7f4 !important; }
+    .nav-cta::after { display: none !important; }
+    .menu-toggle {
+      display: none;
+      background: none; border: 0; padding: 10px; margin: -10px;
+      cursor: pointer; color: var(--ink);
+    }
+    .menu-toggle span {
+      display: block; width: 26px; height: 1px; background: currentColor;
+      margin: 7px 0; transition: var(--transition);
+    }
+    @media (max-width: 860px) {
+      .menu-toggle { display: block; }
+      .nav {
+        position: absolute;
+        top: 78px; left: 0; right: 0;
+        background: rgba(251,247,244,0.98);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 28px 28px;
+        gap: 0;
+        display: none;
+      }
+      .nav.open { display: flex; }
+      .nav a { padding: 14px 0; width: 100%; border-bottom: 1px solid #efe8e3; }
+      .nav-cta { margin: 18px 0 0; width: auto; text-align: center; }
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      padding-top: 78px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: stretch;
+      background: var(--bg);
+      position: relative;
+    }
+    .hero-content {
+      padding: 80px 7vw 80px 7vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 760px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 42px; height: 1px;
+      background: var(--accent);
+      flex: 0 0 auto;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(52px, 7.5vw, 104px);
+      line-height: 0.92;
+      font-weight: 500;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 .line { display: block; }
+    .hero h1 .italic {
+      font-style: italic;
+      color: var(--rose-deep);
+      font-weight: 400;
+      margin-left: 0.3em;
+    }
+    .hero-lead {
+      margin: 34px 0 0;
+      font-size: 16px;
+      line-height: 1.85;
+      color: #5a524f;
+      max-width: 470px;
+    }
+    .hero-actions {
+      margin-top: 42px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 17px 34px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Manrope', sans-serif;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fbf7f4;
+      border-color: var(--ink);
+    }
+    .btn-primary:hover { background: #3d3532; border-color: #3d3532; }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: #cfc3bb;
+    }
+    .btn-outline:hover { border-color: var(--ink); }
+    .btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+
+    .hero-notes {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .note { min-width: 140px; }
+    .note-label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8a807c;
+      margin-bottom: 8px;
+    }
+    .note-value {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .note-value a { border-bottom: 1px solid #d8cdc7; }
+    .note-value a:hover { border-bottom-color: var(--accent); }
+
+    .hero-visual {
+      position: relative;
+      min-height: 520px;
+      background: #ddd2cb;
+    }
+    .hero-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      filter: saturate(0.72) brightness(0.97) contrast(1.02) sepia(0.08);
+    }
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(251,247,244,0.18) 0%, rgba(251,247,244,0.0) 18%),
+                  linear-gradient(to top, rgba(42,36,34,0.18) 0%, rgba(42,36,34,0.0) 30%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      position: absolute;
+      left: 32px;
+      bottom: 32px;
+      background: rgba(255,250,247,0.92);
+      backdrop-filter: blur(6px);
+      padding: 20px 26px;
+      z-index: 2;
+      max-width: 260px;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .hero-badge .badge-top {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .hero-badge .badge-main {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-visual { min-height: 68vw; order: -1; }
+      .hero-visual img { position: relative; height: 68vw; }
+      .hero-visual::after { background: linear-gradient(to top, rgba(42,36,34,0.18) 0%, rgba(42,36,34,0.0) 35%); }
+      .hero-content { padding: 44px 24px 64px; }
+      .hero h1 .italic { margin-left: 0.15em; }
+      .hero-badge { left: 20px; bottom: 20px; }
+    }
+
+    /* Sections */
+    .section { padding: 100px 7vw; }
+    .section-alt { background: var(--bg-warm); }
+    .section-paper { background: var(--paper); }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      margin-bottom: 54px;
+      flex-wrap: wrap;
+    }
+    .section-head .eyebrow { margin-bottom: 18px; }
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1.05;
+      font-weight: 500;
+      margin: 0;
+      max-width: 700px;
+    }
+    .section-title em { font-style: italic; color: var(--rose-deep); font-weight: 400; }
+    .section-lead {
+      max-width: 420px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.85;
+      margin: 0;
+      padding-bottom: 8px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 64px;
+      align-items: end;
+    }
+    .about-photo {
+      position: relative;
+    }
+    .about-photo img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      filter: saturate(0.7) brightness(0.98) sepia(0.06);
+    }
+    .about-photo-tag {
+      position: absolute;
+      top: 24px; right: -20px;
+      background: var(--paper);
+      padding: 16px 22px;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .about-text .section-title { margin-bottom: 28px; }
+    .about-text p {
+      color: #5a524f;
+      font-size: 16px;
+      line-height: 1.9;
+      margin: 0 0 20px;
+      max-width: 560px;
+    }
+    .signature {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .signature-mark {
+      width: 54px; height: 54px;
+      border: 1px solid #d9cdc6;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      color: var(--rose-deep);
+      flex: 0 0 auto;
+    }
+    .signature-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .signature-text strong { color: var(--ink); font-weight: 500; display: block; margin-bottom: 2px; }
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .about-photo-tag { right: 16px; top: 16px; }
+      .about-photo img { aspect-ratio: 4/4.5; }
+    }
+
+    /* Mood selector (unusual feature) */
+    .mood-section {
+      padding: 100px 7vw;
+      background: #2a2422;
+      color: #f6f1ed;
+      position: relative;
+      overflow: hidden;
+    }
+    .mood-section::before {
+      content: '32';
+      position: absolute;
+      right: -2vw;
+      top: -40px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(180px, 28vw, 420px);
+      line-height: 0.8;
+      color: rgba(255,255,255,0.03);
+      pointer-events: none;
+    }
+    .mood-section .eyebrow { color: #bbaea8; }
+    .mood-section .eyebrow::before { background: #8f7f78; }
+    .mood-section .section-title { color: #f6f1ed; }
+    .mood-section .section-title em { color: #d9b8ae; }
+    .mood-section .section-lead { color: #bbaea8; }
+    .mood-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 56px;
+      align-items: stretch;
+    }
+    .mood-choices { display: flex; flex-direction: column; gap: 14px; }
+    .mood-btn {
+      background: transparent;
+      border: 1px solid #4a423f;
+      color: #f0eae6;
+      padding: 24px 28px;
+      text-align: left;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      font-family: 'Manrope', sans-serif;
+    }
+    .mood-btn:hover { border-color: #8a7e78; background: rgba(255,255,255,0.02); }
+    .mood-btn.active {
+      border-color: #d9b8ae;
+      background: rgba(201,163,154,0.1);
+    }
+    .mood-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      color: #8f827c;
+      line-height: 1;
+      padding-top: 2px;
+      min-width: 28px;
+      transition: color var(--transition);
+    }
+    .mood-btn.active .mood-num { color: #d9b8ae; }
+    .mood-name {
+      display: block;
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      letter-spacing: 0.01em;
+    }
+    .mood-desc {
+      display: block;
+      font-size: 13px;
+      color: #a99d98;
+      line-height: 1.7;
+    }
+    .mood-result {
+      border: 1px solid #4a423f;
+      padding: 44px 42px;
+      background: rgba(255,255,255,0.02);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 340px;
+      position: relative;
+      transition: all 0.5s ease;
+    }
+    .mood-result-label {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #a99d98;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .mood-result-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(36px, 4.5vw, 58px);
+      line-height: 1.1;
+      margin: 0 0 22px;
+      font-weight: 500;
+      color: #f6f1ed;
+    }
+    .mood-result-title em { font-style: italic; color: #d9b8ae; }
+    .mood-result-text {
+      color: #cfc4be;
+      font-size: 15px;
+      line-height: 1.9;
+      margin: 0 0 30px;
+      max-width: 480px;
+    }
+    .mood-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+    .mood-tag {
+      padding: 10px 16px;
+      border: 1px solid #5a504c;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: #ddd2cc;
+      background: rgba(255,255,255,0.02);
+    }
+    .mood-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #f0eae6;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #8a7e78;
+      align-self: flex-start;
+      transition: all var(--transition);
+    }
+    .mood-cta:hover { color: #d9b8ae; border-bottom-color: #d9b8ae; gap: 18px; }
+    .mood-cta svg { width: 16px; height: 16px; }
+    @media (max-width: 900px) {
+      .mood-layout { grid-template-columns: 1fr; gap: 28px; }
+      .mood-result { padding: 34px 26px; min-height: auto; }
+    }
+    /* Prices */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .price-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 34px 32px 30px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .price-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .price-card-head {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .price-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      color: #b8aaa4;
+      min-width: 28px;
+    }
+    .price-title {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 34px;
+      line-height: 1.1;
+      font-weight: 500;
+    }
+    .price-list { list-style: none; margin: 0; padding: 0; }
+    .price-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 12px 0;
+      font-size: 15px;
+    }
+    .price-list li + li { border-top: 1px dashed #efe8e3; }
+    .price-name { color: #3f3836; line-height: 1.55; padding-right: 4px; }
+    .price-name small { color: #8a807c; font-size: 12px; margin-left: 4px; }
+    .price-line {
+      flex: 1 1 auto;
+      border-bottom: 1px solid #e8ddd7;
+      min-width: 16px;
+      align-self: center;
+      position: relative;
+      top: 3px;
+      opacity: 0.9;
+    }
+    .price-val {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 15px;
+    }
+    .price-note {
+      margin: 20px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid #efe8e3;
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .price-footer {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 900px) {
+      .price-grid { grid-template-columns: 1fr; }
+      .price-card { padding: 28px 22px; }
+      .price-title { font-size: 30px; }
+    }
+    @media (max-width: 520px) {
+      .price-list li { font-size: 14px; gap: 8px; }
+      .price-val { font-size: 14px; }
+    }
+
+    /* Services (legacy) */
+    .services-list { border-top: 1px solid var(--line); }
+    .service-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 1.2fr auto;
+      gap: 28px;
+      align-items: start;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .service-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      color: #b8aaa4;
+      padding-top: 4px;
+    }
+    .service-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 34px;
+      line-height: 1.1;
+      margin: 0;
+      font-weight: 500;
+    }
+    .service-desc {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 520px;
+    }
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      justify-content: flex-end;
+      padding-top: 10px;
+      max-width: 280px;
+    }
+    .service-tags span {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: #7a706c;
+      position: relative;
+    }
+    .service-tags span:not(:last-child)::after {
+      content: '·';
+      position: absolute;
+      right: -11px;
+      color: #c9beba;
+    }
+    @media (max-width: 980px) {
+      .service-row { grid-template-columns: 40px 1fr; gap: 8px 20px; }
+      .service-num { grid-row: 1 / span 2; }
+      .service-desc { grid-column: 2; }
+      .service-tags { grid-column: 2; justify-content: flex-start; max-width: none; padding-top: 6px; }
+    }
+    @media (max-width: 600px) {
+      .service-row { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
+      .service-num { display: none; }
+      .service-desc, .service-tags { grid-column: auto; }
+      .service-name { font-size: 30px; }
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 72px;
+      gap: 18px;
+    }
+    .g-item {
+      margin: 0;
+      overflow: hidden;
+      background: #ddd2cb;
+      position: relative;
+    }
+    .g-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(0.68) brightness(0.98) sepia(0.06);
+      transition: transform 0.8s ease, filter 0.6s ease;
+    }
+    .g-item:hover img { transform: scale(1.02); filter: saturate(0.82) brightness(1) sepia(0.02); }
+    .g-item figcaption {
+      position: absolute;
+      left: 18px; bottom: 16px;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #fff;
+      background: rgba(42,36,34,0.28);
+      padding: 9px 12px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .g1 { grid-column: 1 / span 5; grid-row: span 6; }
+    .g2 { grid-column: 6 / span 3; grid-row: span 3; }
+    .g3 { grid-column: 9 / span 4; grid-row: span 3; }
+    .g4 { grid-column: 6 / span 4; grid-row: span 3; }
+    .g5 { grid-column: 10 / span 3; grid-row: span 3; }
+    .g6 { grid-column: 1 / span 4; grid-row: span 4; }
+    .g7 { grid-column: 5 / span 8; grid-row: span 4; }
+    @media (max-width: 900px) {
+      .gallery-grid { grid-auto-rows: 56px; gap: 12px; }
+      .g1 { grid-column: 1 / span 7; grid-row: span 5; }
+      .g2 { grid-column: 8 / span 5; grid-row: span 3; }
+      .g3 { grid-column: 8 / span 5; grid-row: span 2; }
+      .g4 { grid-column: 1 / span 6; grid-row: span 3; }
+      .g5 { grid-column: 7 / span 6; grid-row: span 3; }
+      .g6 { grid-column: 1 / span 5; grid-row: span 4; }
+      .g7 { grid-column: 6 / span 7; grid-row: span 4; }
+    }
+    @media (max-width: 640px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; gap: 10px; }
+      .g-item { grid-column: auto; grid-row: auto; aspect-ratio: 4/5; }
+      .g1, .g7 { grid-column: span 2; aspect-ratio: 4/5; }
+      .g-item img { position: relative; }
+    }
+
+    /* Booking */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .booking-form {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 36px 34px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .field { display: block; }
+    .field-label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7a706c;
+      margin-bottom: 10px;
+    }
+    .field-optional { letter-spacing: 0; text-transform: none; color: #a39a96; }
+    .field-input {
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 16px;
+      font: 15px/1.4 'Manrope', sans-serif;
+      color: var(--ink);
+      background: #fbf8f6;
+      border: 1px solid #ddd2cc;
+      border-radius: 0;
+      outline: none;
+      transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .field-input::placeholder { color: #b2a8a3; }
+    .field-input:focus {
+      border-color: #b89a90;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(201,163,154,0.1);
+    }
+    select.field-input {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236f6662' stroke-width='1.6'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+    select.field-input:invalid { color: #8a807c; }
+    .form-actions {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .form-hint {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.7;
+      color: #8a807c;
+      max-width: 320px;
+    }
+    .form-success {
+      display: none;
+      margin-top: 24px;
+      padding: 20px 22px;
+      background: #f4f1ee;
+      border: 1px solid #ddd6cf;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .form-success.show { display: flex; }
+    .form-success-icon {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: #e8eee4;
+      color: #6e8a64;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      flex: 0 0 auto;
+    }
+    .form-success strong { display: block; font-size: 14px; margin-bottom: 4px; color: var(--ink); }
+    .form-success p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .booking-aside-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 34px 30px;
+      position: sticky;
+      top: 100px;
+    }
+    .aside-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #5a524f;
+      margin: 0;
+    }
+    @media (max-width: 980px) {
+      .booking-grid { grid-template-columns: 1fr; }
+      .booking-aside-card { position: static; }
+    }
+    @media (max-width: 700px) {
+      .form-row { grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }
+      .booking-form { padding: 28px 20px; }
+    }
+
+    /* Visit / Contact */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 56px;
+      align-items: stretch;
+    }
+    .visit-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 44px 42px;
+    }
+    .visit-card .label {
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #8a807c;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .visit-card .value {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--ink);
+      margin: 0 0 28px;
+    }
+    .visit-card .value a { border-bottom: 1px solid #d8cdc7; }
+    .visit-card .value a:hover { border-bottom-color: var(--accent); }
+    .visit-card .value.big {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 34px;
+      line-height: 1.2;
+      margin-bottom: 28px;
+    }
+    .visit-divider { height: 1px; background: var(--line); margin: 30px 0; }
+    .visit-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+    .hours-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #f6f0ec;
+      font-size: 13px;
+      color: #5a524f;
+      margin-top: 6px;
+    }
+    .hours-dot {
+      width: 7px; height: 7px;
+      background: #9aab8f;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      box-shadow: 0 0 0 4px rgba(154,171,143,0.18);
+    }
+    .hours-list { margin-top: 10px; border-top: 1px solid var(--line); }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 10px 0;
+      border-bottom: 1px solid #efe8e3;
+      font-size: 14px;
+      color: #5a524f;
+    }
+    .hours-row span:last-child { color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .map-wrap {
+      min-height: 480px;
+      background: #e8e0da;
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .map-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      border: 0;
+      filter: saturate(0.2) sepia(0.1) contrast(0.95);
+    }
+    .map-overlay {
+      position: absolute;
+      left: 24px; bottom: 24px;
+      background: rgba(255,250,247,0.94);
+      padding: 18px 22px;
+      z-index: 2;
+      border: 1px solid rgba(255,255,255,0.7);
+      max-width: 280px;
+    }
+    .map-overlay strong {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .map-overlay span { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    @media (max-width: 900px) {
+      .visit-grid { grid-template-columns: 1fr; gap: 24px; }
+      .visit-card { padding: 34px 26px; }
+      .map-wrap { min-height: 380px; }
+    }
+
+    /* Footer */
+    .footer {
+      padding: 44px 7vw 36px;
+      background: #f3ece7;
+      border-top: 1px solid var(--line);
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid #ddd2cc;
+      flex-wrap: wrap;
+    }
+    .footer-brand .brand-mark { font-size: 34px; display: block; margin-bottom: 10px; }
+    .footer-brand p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 300px; }
+    .footer-nav { display: flex; gap: 14px 28px; flex-wrap: wrap; padding-top: 8px; }
+    .footer-nav a {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .footer-nav a:hover { color: var(--ink); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 22px;
+      font-size: 12px;
+      color: #8a807c;
+      flex-wrap: wrap;
+    }
+    .footer-phone { color: var(--ink); font-weight: 500; }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Small details */
+    .accent-word { color: var(--rose-deep); }
+    .policy-note {
+      margin-top: 26px;
+      font-size: 13px;
+      color: #7a706c;
+      line-height: 1.8;
+      max-width: 520px;
+    }
+    .policy-note span { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="Beauty Salon 32 — home">
+      <span class="brand-mark">Beauty Salon <span>32</span></span>
+      <span class="brand-sub">Салон красоты</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="mainNav">
+      <a href="#about">О студии</a>
+      <a href="#services">Услуги</a>
+      <a href="#gallery">Атмосфера</a>
+      <a href="#contacts">Контакты</a>
+      <a href="#booking" class="nav-cta">Записаться</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow reveal">Салон красоты в Клинцах</p>
+        <h1 class="reveal">
+          <span class="line">Место, где</span>
+          <span class="line">вы выглядите</span>
+          <span class="line italic">по-своему.</span>
+        </h1>
+        <p class="hero-lead reveal">
+          Студия 32 — пространство спокойной красоты в самом центре Клинцов.
+          Здесь стрижка, цвет и уход становятся не просто услугой, а маленьким
+          ритуалом для себя.
+        </p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#booking">
+            Записаться онлайн
+          </a>
+          <a class="btn btn-outline" href="#services">Смотреть услуги</a>
+        </div>
+        <div class="hero-notes reveal">
+          <div class="note">
+            <span class="note-label">Адрес</span>
+            <div class="note-value">ул. Гагарина, 70<br>Клинцы, 1 этаж</div>
+          </div>
+          <div class="note">
+            <span class="note-label">Время работы</span>
+            <div class="note-value">Ежедневно<br>10:00 – 18:00</div>
+          </div>
+          <div class="note">
+            <span class="note-label">Телефон</span>
+            <div class="note-value"><a href="tel:+79003582089">+7 (900) 358-20-89</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="hero.jpg" alt="Интерьер салона красоты Студия 32 в Клинцах" fetchpriority="high" decoding="async">
+        <div class="hero-badge">
+          <span class="badge-top">Клинцы · ул. Гагарина, 70</span>
+          <span class="badge-main">Красота в деталях</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section section-paper" id="about">
+      <div class="about-grid">
+        <div class="about-photo reveal">
+          <img src="gallery-2.jpg" alt="Уютная зона ожидания в Студии 32" loading="lazy">
+          <div class="about-photo-tag">Каждый день для вас</div>
+        </div>
+        <div class="about-text reveal">
+          <p class="eyebrow">О студии</p>
+          <h2 class="section-title">Тихое место<br>для <em>вашего</em> времени</h2>
+          <p>
+            В «Студии 32» мы верим, что уход за собой не должен быть суетой.
+            Это место, где можно выдохнуть, выпить кофе, довериться мастеру
+            и выйти с ощущением, что всё на своём месте.
+          </p>
+          <p>
+            Мы собрали под одной крышей парикмахерский зал, ногтевой сервис,
+            оформление бровей и макияж — чтобы забота о себе была простой,
+            приятной и в одном любимом месте.
+          </p>
+          <div class="signature">
+            <div class="signature-mark">32</div>
+            <div class="signature-text">
+              <strong>Студия 32</strong>
+              Клинцы, ул. Гагарина, 70 · ежедневно
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">Услуги и цены</p>
+          <h2 class="section-title reveal">Забота о себе —<br>в <em>понятных</em> деталях</h2>
+        </div>
+        <p class="section-lead reveal">
+          Прозрачный прайс на популярные услуги. Если не нашли нужное — позвоните, мы подскажем.
+        </p>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card reveal">
+          <div class="price-card-head">
+            <span class="price-num">01</span>
+            <h3 class="price-title">Стрижки и укладки</h3>
+          </div>
+          <ul class="price-list">
+            <li><span class="price-name">Стрижка женская</span><span class="price-line"></span><span class="price-val">1 100 ₽</span></li>
+            <li><span class="price-name">Стрижка мужская</span><span class="price-line"></span><span class="price-val">1 000 ₽</span></li>
+            <li><span class="price-name">Детская стрижка</span><span class="price-line"></span><span class="price-val">800 ₽</span></li>
+            <li><span class="price-name">Подравнивание волос <small>(без мытья)</small></span><span class="price-line"></span><span class="price-val">800 ₽</span></li>
+            <li><span class="price-name">Подравнивание + мытьё и лёгкая укладка</span><span class="price-line"></span><span class="price-val">1 100 ₽</span></li>
+          </ul>
+        </div>
+
+        <div class="price-card reveal">
+          <div class="price-card-head">
+            <span class="price-num">02</span>
+            <h3 class="price-title">Окрашивание</h3>
+          </div>
+          <ul class="price-list">
+            <li><span class="price-name">Сложное окрашивание / Air Touch</span><span class="price-line"></span><span class="price-val">8 000 ₽</span></li>
+            <li><span class="price-name">Креативное окрашивание</span><span class="price-line"></span><span class="price-val">7 000 ₽</span></li>
+            <li><span class="price-name">Блондирование волос <small>(Bonding)</small></span><span class="price-line"></span><span class="price-val">6 000 ₽</span></li>
+          </ul>
+          <p class="price-note">Стоимость зависит от длины и густоты волос. Точную цену мастер назовёт на консультации.</p>
+        </div>
+
+        <div class="price-card reveal">
+          <div class="price-card-head">
+            <span class="price-num">03</span>
+            <h3 class="price-title">Маникюр</h3>
+          </div>
+          <ul class="price-list">
+            <li><span class="price-name">Маникюр с покрытием</span><span class="price-line"></span><span class="price-val">1 200 ₽</span></li>
+            <li><span class="price-name">Мужской маникюр</span><span class="price-line"></span><span class="price-val">800 ₽</span></li>
+          </ul>
+        </div>
+
+        <div class="price-card reveal">
+          <div class="price-card-head">
+            <span class="price-num">04</span>
+            <h3 class="price-title">Борода и уход для мужчин</h3>
+          </div>
+          <ul class="price-list">
+            <li><span class="price-name">Камуфляж седины</span><span class="price-line"></span><span class="price-val">700 ₽</span></li>
+            <li><span class="price-name">Камуфляж бороды</span><span class="price-line"></span><span class="price-val">600 ₽</span></li>
+            <li><span class="price-name">Оформление бороды</span><span class="price-line"></span><span class="price-val">500 ₽</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="price-footer reveal">
+        <p class="policy-note" style="margin:0; max-width:560px;">
+          <span>Не нашли нужную услугу?</span> В студии также делают укладки, уход за волосами, педикюр, оформление бровей и макияж. Позвоните — подскажем по стоимости и свободному времени.
+        </p>
+        <a class="btn btn-outline" href="tel:+79003582089">Уточнить по телефону</a>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section section-alt" id="gallery">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">Атмосфера</p>
+          <h2 class="section-title reveal">Красота, которую<br>хочется <em>чувствовать</em></h2>
+        </div>
+        <p class="section-lead reveal">
+          Светлый интерьер, спокойные детали и место, в котором приятно замедлиться.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="g-item g1 reveal">
+          <img src="hero.jpg" alt="Главный зал Студии 32" loading="lazy">
+          <figcaption>Пространство студии</figcaption>
+        </figure>
+        <figure class="g-item g2 reveal">
+          <img src="gallery-2.jpg" alt="Уголок отдыха с креслом и растением" loading="lazy">
+          <figcaption>Детали</figcaption>
+        </figure>
+        <figure class="g-item g3 reveal">
+          <img src="gallery-3.jpg" alt="Парикмахерское рабочее место" loading="lazy">
+          <figcaption>Зона мастера</figcaption>
+        </figure>
+        <figure class="g-item g4 reveal">
+          <img src="gallery-4.jpg" alt="Зеркало и рабочее место в салоне" loading="lazy">
+          <figcaption>Свет и комфорт</figcaption>
+        </figure>
+        <figure class="g-item g5 reveal">
+          <img src="gallery-1.jpg" alt="Вход в Студию 32" loading="lazy">
+          <figcaption>Добро пожаловать</figcaption>
+        </figure>
+        <figure class="g-item g6 reveal">
+          <img src="gallery-6.jpg" alt="Интерьер салона" loading="lazy">
+          <figcaption>Уют</figcaption>
+        </figure>
+        <figure class="g-item g7 reveal">
+          <img src="gallery-5.jpg" alt="Рабочая зона салона красоты" loading="lazy">
+          <figcaption>Атмосфера</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section class="section section-paper" id="booking">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">Онлайн-запись</p>
+          <h2 class="section-title reveal">Запишитесь на <em>визит</em></h2>
+        </div>
+        <p class="section-lead reveal">
+          Оставьте заявку — мы свяжемся с вами для подтверждения времени. Быстрее всего записаться по телефону.
+        </p>
+      </div>
+
+      <div class="booking-grid">
+
+        <script>
+        (function(){
+          function initBooking(){
+            var form = document.getElementById('bookingForm');
+            var success = document.getElementById('formSuccess');
+            var submitBtn = document.getElementById('bookingSubmitBtn');
+            if (!form || form.__tgBound) return;
+            form.__tgBound = true;
+
+            function pad2(n){ n = String(n); return n.length < 2 ? '0' + n : n; }
+            try {
+              var dateInput = form.querySelector('input[name="date"]');
+              if (dateInput) {
+                var today = new Date();
+                dateInput.min = today.getFullYear() + '-' + pad2(today.getMonth() + 1) + '-' + pad2(today.getDate());
+              }
+            } catch(e) {}
+
+            function showBox(html){
+              try {
+                if(success){
+                  success.innerHTML = html;
+                  success.className = 'form-success show';
+                  success.style.display = 'flex';
+                  try { success.scrollIntoView({behavior:'smooth', block:'nearest'}); } catch(e) { try{ success.scrollIntoView(); }catch(e2){} }
+                }
+              } catch(e) {}
+            }
+
+            function setSending(on){
+              try { if(submitBtn){ submitBtn.disabled = !!on; submitBtn.textContent = on ? 'Отправляем...' : 'Отправить заявку'; } } catch(e) {}
+            }
+
+            var isSubmitting = false;
+            async function submitHandler(ev){
+              try { if (ev && ev.preventDefault) ev.preventDefault(); } catch(e) {}
+              try { if (ev && ev.stopPropagation) ev.stopPropagation(); } catch(e) {}
+              if (isSubmitting) return false;
+              isSubmitting = true;
+
+              try {
+                var name = (form.querySelector('[name="name"]').value || '').replace(/^\s+|\s+$/g,'');
+                var phone = (form.querySelector('[name="phone"]').value || '').replace(/^\s+|\s+$/g,'');
+                var service = (form.querySelector('[name="service"]').value || '').replace(/^\s+|\s+$/g,'');
+                var date = (form.querySelector('[name="date"]').value || '').replace(/^\s+|\s+$/g,'');
+                var time = (form.querySelector('[name="time"]').value || '').replace(/^\s+|\s+$/g,'');
+                var comment = (form.querySelector('[name="comment"]').value || '').replace(/^\s+|\s+$/g,'');
+
+                if (!name || !phone || !service || !date || !time) {
+                  alert('Пожалуйста, заполните все обязательные поля (имя, телефон, услуга, дата, время).');
+                  isSubmitting = false;
+                  return false;
+                }
+
+                setSending(true);
+
+                var res = await fetch('/.netlify/functions/booking', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({name:name, phone:phone, service:service, date:date, time:time, comment:comment})
+                });
+                var data = null;
+                try { data = await res.json(); } catch(e) {}
+                if (!res.ok || !data || !data.ok) throw new Error('send_failed');
+
+                try { form.reset(); } catch(e) {}
+                showBox('<div class="form-success-icon">✓</div><div><strong>Спасибо за заявку!</strong><p>Заявка отправлена в Telegram. Мы свяжемся с вами для подтверждения записи.</p></div>');
+              } catch (err) {
+                showBox('<div class="form-success-icon" style="background:#faf1ef;color:#a45d4d;">!</div><div><strong>Не удалось отправить заявку</strong><p>Пожалуйста, позвоните нам: <a href="tel:+79003582089" style="color:inherit;">+7 (900) 358-20-89</a>.</p></div>');
+              } finally {
+                setSending(false);
+                isSubmitting = false;
+              }
+              return false;
+            }
+
+            window.__submitBooking = submitHandler;
+            form.onsubmit = submitHandler;
+            if (submitBtn) submitBtn.onclick = submitHandler;
+            try { form.addEventListener('submit', submitHandler, false); } catch(e) {}
+            try { if (submitBtn) submitBtn.addEventListener('click', submitHandler, false); } catch(e) {}
+          }
+
+          function boot(){ try { initBooking(); } catch(e) {} }
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', boot);
+          } else {
+            boot();
+          }
+          window.addEventListener('load', function(){ try { boot(); } catch(e) {} });
+        })();
+        </script>
+        <form class="booking-form reveal" id="bookingForm" autocomplete="on" novalidate onsubmit="return window.__submitBooking && window.__submitBooking(event);">
+          <div class="form-row">
+            <label class="field">
+              <span class="field-label">Ваше имя</span>
+              <input class="field-input" type="text" name="name" placeholder="Как к вам обращаться" required>
+            </label>
+            <label class="field">
+              <span class="field-label">Телефон</span>
+              <input class="field-input" type="tel" name="phone" placeholder="+7 (___) ___-__-__" required>
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="field">
+              <span class="field-label">Услуга</span>
+              <select class="field-input" name="service" required>
+                <option value="" disabled selected>Выберите услугу</option>
+                <option>Стрижка женская</option>
+                <option>Стрижка мужская</option>
+                <option>Детская стрижка</option>
+                <option>Окрашивание / Air Touch</option>
+                <option>Блондирование</option>
+                <option>Маникюр с покрытием</option>
+                <option>Мужской маникюр</option>
+                <option>Оформление бороды</option>
+                <option>Брови / ресницы</option>
+                <option>Макияж</option>
+                <option>Другое (уточню по телефону)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Желаемая дата</span>
+              <input class="field-input" type="date" name="date" required>
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="field">
+              <span class="field-label">Желаемое время</span>
+              <select class="field-input" name="time" required>
+                <option value="" disabled selected>Выберите время</option>
+                <option>10:00</option>
+                <option>11:00</option>
+                <option>12:00</option>
+                <option>13:00</option>
+                <option>14:00</option>
+                <option>15:00</option>
+                <option>16:00</option>
+                <option>17:00</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Комментарий <span class="field-optional">(необязательно)</span></span>
+              <input class="field-input" type="text" name="comment" placeholder="Пожелания к записи">
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="bookingSubmitBtn" onclick="return window.__submitBooking ? window.__submitBooking(event) : false;">Отправить заявку</button>
+            <p class="form-hint">Нажимая кнопку, вы соглашаетесь на обработку данных для связи по записи.</p>
+          </div>
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+            <div class="form-success-icon">✓</div>
+            <div>
+              <strong>Заявка отправлена</strong>
+              <p>Спасибо! Мы свяжемся с вами по телефону для подтверждения записи.</p>
+            </div>
+          </div>
+        </form>
+
+        <div class="booking-aside reveal">
+          <div class="booking-aside-card">
+            <span class="label">Быстрая запись</span>
+            <p class="value big" style="margin-bottom:8px;"><a href="tel:+79003582089">+7 (900) 358-20-89</a></p>
+            <p class="aside-text">Позвоните — подберём удобное время и ответим на вопросы.</p>
+            <div class="visit-divider"></div>
+            <span class="label">Время работы</span>
+            <p class="aside-text" style="margin-bottom:0;">Ежедневно, 10:00 – 18:00<br><span style="color:#8a807c;">г. Клинцы, ул. Гагарина, 70, 1 этаж</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="section" id="contacts">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">Контакты</p>
+          <h2 class="section-title reveal">Загляните в <em>Студию 32</em></h2>
+        </div>
+        <p class="section-lead reveal">
+          Мы рядом. Позвоните, чтобы выбрать удобное время и уточнить детали.
+        </p>
+      </div>
+
+      <div class="visit-grid">
+        <div class="visit-card reveal">
+          <span class="label">Телефон для записи</span>
+          <p class="value big"><a href="tel:+79003582089">+7 (900) 358-20-89</a></p>
+
+          <span class="label">Адрес</span>
+          <p class="value">г. Клинцы, ул. Гагарина, 70<br><span style="color:#7a706c; font-size:14px;">1 этаж</span></p>
+
+          <span class="label">Время работы</span>
+          <div class="hours-list">
+            <div class="hours-row"><span>Понедельник</span><span>10:00 – 18:00</span></div>
+            <div class="hours-row"><span>Вторник</span><span>10:00 – 18:00</span></div>
+            <div class="hours-row"><span>Среда</span><span>10:00 – 18:00</span></div>
+            <div class="hours-row"><span>Четверг</span><span>10:00 – 18:00</span></div>
+            <div class="hours-row"><span>Пятница</span><span>10:00 – 18:00</span></div>
+            <div class="hours-row"><span>Суббота</span><span>10:00 – 18:00</span></div>
+            <div class="hours-row"><span>Воскресенье</span><span>10:00 – 18:00</span></div>
+          </div>
+          <div class="hours-pill" style="margin-top:14px;">
+            <span class="hours-dot" aria-hidden="true"></span>
+            <span>Открыты ежедневно</span>
+          </div>
+
+          <div class="visit-divider"></div>
+
+          <div class="visit-actions">
+            <a class="btn btn-primary" href="tel:+79003582089">Позвонить</a>
+            <a class="btn btn-outline" href="https://yandex.ru/maps/?text=%D0%9A%D0%BB%D0%B8%D0%BD%D1%86%D1%8B%2C%20%D1%83%D0%BB.%20%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0%2C%2070" target="_blank" rel="noopener">Построить маршрут</a>
+          </div>
+
+          <p class="policy-note">Стоимость и свободное время лучше уточнять по телефону — подскажем и подберём удобный вариант.</p>
+        </div>
+
+        <div class="map-wrap reveal">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?text=%D0%9A%D0%BB%D0%B8%D0%BD%D1%86%D1%8B%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0%2C%2070&z=17"
+            title="Карта: Студия 32, Клинцы, ул. Гагарина, 70"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <div class="map-overlay">
+            <strong>Студия 32</strong>
+            <span>ул. Гагарина, 70, Клинцы<br>1 этаж</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-mark">Beauty Salon <span>32</span></span>
+        <p>Салон красоты в Клинцах. Место, где забота о себе становится удовольствием.</p>
+      </div>
+      <div class="footer-nav">
+        <a href="#about">О студии</a>
+          <a href="#services">Услуги</a>
+        <a href="#gallery">Атмосфера</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Студия 32, Клинцы</span>
+      <span><a class="footer-phone" href="tel:+79003582089">+7 (900) 358-20-89</a> · ул. Гагарина, 70</span>
+    </div>
+  </footer>
+
+  <script>
+    // Header scroll
+    const header = document.getElementById('siteHeader');
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile menu
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('mainNav');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Booking form is handled by inline script near the form.
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      const parent = el.parentElement;
+      if (parent) {
+        const siblings = Array.from(parent.children).filter(c => c.classList.contains('reveal'));
+        const idx = siblings.indexOf(el);
+        if (idx > 0 && idx < 6) el.style.transitionDelay = (idx * 0.06) + 's';
+      }
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
