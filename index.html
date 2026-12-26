@@ -3,8 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Студия 32 — салон красоты в Клинцах. Стрижки, окрашивание, ногтевой сервис, брови и макияж. ул. Гагарина, 70.">
-  <title>Beauty Salon 32</title>
+  <meta name="description" content="Студия 32 — салон красоты в Клинцах. Стрижки, окрашивание, маникюр, брови и макияж. Запись онлайн. г. Клинцы, ул. Гагарина, 70.">
+  <meta name="theme-color" content="#f3ece7">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Студия 32 — салон красоты в Клинцах">
+  <meta property="og:description" content="Стрижки, окрашивание, маникюр, брови и макияж. Онлайн-запись и консультация по телефону.">
+  <meta property="og:image" content="hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f3ece7'/%3E%3Ctext x='32' y='38' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%232a2422'%3E32%3C/text%3E%3C/svg%3E">
+  <title>Студия 32 — салон красоты в Клинцах | Запись онлайн</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Студия 32",
+    "telephone": "+7-900-358-20-89",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ул. Гагарина, 70, 1 этаж",
+      "addressLocality": "Клинцы",
+      "addressCountry": "RU"
+    },
+    "openingHours": "Mo-Su 10:00-18:00",
+    "priceRange": "₽₽"
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1028,6 +1052,104 @@
       max-width: 520px;
     }
     .policy-note span { color: var(--ink); }
+  
+    /* Sales-ready sections layout */
+    .container { width: 100%; max-width: 1320px; margin: 0 auto; }
+    .why, .masters, .reviews, .faq { padding: 100px 7vw; }
+    .why .section-head, .masters .section-head, .reviews .section-head, .faq .section-head {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 0;
+      margin-bottom: 48px;
+    }
+    .why .section-head .section-lead, .masters .section-head .section-lead,
+    .reviews .section-head .section-lead, .faq .section-head .section-lead {
+      margin-top: 20px; max-width: 620px;
+    }
+    .faq .section-head { margin-bottom: 0; }
+
+    /* Why us */
+    .why { background: var(--bg); }
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .why-card { padding: 28px 24px; border: 1px solid var(--line); background: #fff; border-radius: 2px; }
+    .why-icon { width: 42px; height: 42px; color: var(--rose-deep); margin-bottom: 18px; }
+    .why-icon svg { width: 42px; height: 42px; }
+    .why-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; line-height: 1.2; margin: 0 0 10px; font-weight: 500; }
+    .why-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+
+    /* Masters */
+    .masters { background: var(--bg-warm); }
+    .masters-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .master-card { background: #fff; border: 1px solid var(--line); overflow: hidden; }
+    .master-photo { aspect-ratio: 4 / 5; background: #e9e1db; overflow: hidden; }
+    .master-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .master-photo--placeholder { display: flex; align-items: flex-end; justify-content: flex-start; padding: 24px; background: linear-gradient(180deg, #e8ddd6 0%, #d9cdc5 100%); }
+    .master-photo--placeholder span { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6f6662; border: 1px solid rgba(111,102,98,0.35); padding: 10px 14px; background: rgba(255,255,255,0.45); }
+    .master-body { padding: 22px 22px 26px; }
+    .master-role { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rose-deep); }
+    .master-name { margin: 0 0 10px; font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 500; line-height: 1.1; }
+    .master-text { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .masters-note { margin: 22px 0 0; font-size: 13px; color: #7b716d; }
+
+    /* Reviews */
+    .reviews { background: #fff; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .review-card { padding: 28px; border: 1px solid var(--line); background: var(--bg); }
+    .review-stars { color: #c59a5a; font-size: 18px; letter-spacing: 2px; margin-bottom: 14px; }
+    .review-text { margin: 0 0 18px; color: #4f4744; font-size: 15px; line-height: 1.8; }
+    .review-author { margin: 0; font-weight: 600; font-size: 14px; color: var(--ink); }
+    .review-source { margin: 6px 0 0; font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
+    .reviews-actions { margin-top: 28px; }
+
+    /* FAQ */
+    .faq { background: var(--bg-warm); }
+    .faq-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
+    .faq-list { display: flex; flex-direction: column; gap: 14px; }
+    .faq-item { background: #fff; border: 1px solid var(--line); padding: 0 22px; }
+    .faq-item summary { cursor: pointer; padding: 20px 0; font-weight: 600; font-size: 15px; color: var(--ink); list-style: none; position: relative; padding-right: 28px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; position: absolute; right: 0; top: 18px; font-size: 22px; color: var(--rose-deep); line-height: 1; }
+    .faq-item[open] summary::after { content: '–'; }
+    .faq-item p { margin: 0 0 20px; color: var(--muted); line-height: 1.75; font-size: 14px; max-width: none; }
+    .faq-item a { color: var(--rose-deep); }
+
+    /* Contact socials */
+    .contact-socials-label { margin: 22px 0 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+    .messenger-link--soft { background: transparent; }
+    .contact-socials-note { margin: 12px 0 0; font-size: 11px; line-height: 1.6; color: #8a807c; max-width: 340px; }
+    .policy-link { color: var(--rose-deep); }
+
+    /* Footer legal */
+    .footer-legal { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #7a706d; line-height: 1.7; max-width: 520px; }
+    .footer-legal .policy-link { color: #8a6a62; text-decoration: underline; text-underline-offset: 3px; }
+    .footer-phone { color: var(--ink); text-decoration: none; }
+
+    /* Mobile sticky CTA */
+    .mobile-cta { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 150; gap: 10px; padding: 10px; background: rgba(251,247,244,0.96); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(42,36,34,0.12); backdrop-filter: blur(8px); }
+    .mobile-cta-btn { flex: 1; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; font-weight: 600; border: 1px solid var(--ink); color: var(--ink); background: #fff; }
+    .mobile-cta-btn--primary { background: var(--ink); color: #fff; }
+
+    @media (max-width: 1100px) {
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .masters-grid, .reviews-grid, .faq-layout { grid-template-columns: 1fr; }
+      .faq-layout { gap: 28px; }
+    }
+    @media (max-width: 700px) {
+      .why, .masters, .reviews, .faq { padding: 64px 6vw; }
+      .why .section-head, .masters .section-head, .reviews .section-head { margin-bottom: 34px; }
+      .faq .section-head { margin-bottom: 0; }
+      .why-grid { grid-template-columns: 1fr; }
+      .mobile-cta { display: flex; }
+      body { padding-bottom: 92px; }
+    }
+
+  
+    /* Messenger links in contacts */
+    .messenger-link { display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; transition: border-color .2s, background .2s; }
+    .messenger-link:hover { border-color: var(--rose-deep); }
+    .contact-messengers { display: flex; flex-wrap: wrap; gap: 10px; }
+    .reviews-actions { margin-top: 26px; }
+
   </style>
 </head>
 <body>
@@ -1043,6 +1165,7 @@
       <a href="#about">О студии</a>
       <a href="#services">Услуги</a>
       <a href="#gallery">Атмосфера</a>
+      <a href="#reviews">Отзывы</a>
       <a href="#contacts">Контакты</a>
       <a href="#booking" class="nav-cta">Записаться</a>
     </nav>
@@ -1104,10 +1227,10 @@
           <p class="eyebrow">О студии</p>
           <h2 class="section-title">Тихое место<br>для <em>вашего</em> времени</h2>
           <p>
-            В «Студии 32» мы верим, что уход за собой не должен быть суетой.
-            Это место, где можно выдохнуть, выпить кофе, довериться мастеру
-            и выйти с ощущением, что всё на своём месте.
-          </p>
+              В «Студии 32» мы верим, что уход за собой — это не спешка, а приятное время для себя.
+              Здесь можно выдохнуть, выпить кофе, довериться мастеру и выйти с ощущением,
+              что всё на своём месте.
+            </p>
           <p>
             Мы собрали под одной крышей парикмахерский зал, ногтевой сервис,
             оформление бровей и макияж — чтобы забота о себе была простой,
@@ -1195,15 +1318,87 @@
       </div>
     </section>
 
-    <!-- GALLERY -->
+  <!-- WHY -->
+  <section class="why" id="why">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Почему нам доверяют</p>
+        <h2 class="section-title">Красота — в деталях<br>и в отношении</h2>
+        <p class="section-lead">Мы сделали студию местом, куда хочется возвращаться — за результатом, спокойствием и заботой.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9L12 3z"/></svg></div>
+          <h3>Мастера под ваш запрос</h3>
+          <p>Подбираем стрижку, оттенок и уход под ваш образ, тип волос и привычный ритм жизни.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 7h16M7 12h10M10 17h4"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></div>
+          <h3>Понятный прайс</h3>
+          <p>Базовые цены указаны на сайте. Стоимость сложных услуг заранее уточняем на консультации.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.4-7-10.2a4 4 0 0 1 7-2.3 4 4 0 0 1 7 2.3C19 16.6 12 21 12 21z"/></svg></div>
+          <h3>Спокойная атмосфера</h3>
+          <p>Уютное пространство в центре Клинцов, где можно расслабиться и посвятить время себе.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+          <h3>Всё в одном месте</h3>
+          <p>Волосы, маникюр, брови и макияж — можно собрать несколько услуг в один визит.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASTERS -->
+  <section class="masters" id="masters">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Команда</p>
+        <h2 class="section-title">Мастера, которым<br>можно доверять</h2>
+        <p class="section-lead">После получения данных от владельца здесь появятся реальные фото и специализации мастеров.</p>
+      </div>
+      <div class="masters-grid">
+        <article class="master-card reveal">
+          <div class="master-photo master-photo--placeholder" aria-hidden="true"><span>Фото мастера</span></div>
+          <div class="master-body">
+            <p class="master-role">[Должность / специализация]</p>
+            <h3 class="master-name">[Имя мастера]</h3>
+            <p class="master-text">Короткое описание: специализация, опыт, любимые услуги. Заполняется владельцем салона.</p>
+          </div>
+        </article>
+        <article class="master-card reveal">
+          <div class="master-photo master-photo--placeholder" aria-hidden="true"><span>Фото мастера</span></div>
+          <div class="master-body">
+            <p class="master-role">[Должность / специализация]</p>
+            <h3 class="master-name">[Имя мастера]</h3>
+            <p class="master-text">Короткое описание: специализация, опыт, любимые услуги. Заполняется владельцем салона.</p>
+          </div>
+        </article>
+        <article class="master-card reveal">
+          <div class="master-photo master-photo--placeholder" aria-hidden="true"><span>Фото мастера</span></div>
+          <div class="master-body">
+            <p class="master-role">[Должность / специализация]</p>
+            <h3 class="master-name">[Имя мастера]</h3>
+            <p class="master-text">Короткое описание: специализация, опыт, любимые услуги. Заполняется владельцем салона.</p>
+          </div>
+        </article>
+      </div>
+      <p class="masters-note reveal">Шаблонный блок: перед продажей/публикацией замените на реальные фото и данные мастеров.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
     <section class="section section-alt" id="gallery">
       <div class="section-head">
         <div>
-          <p class="eyebrow reveal">Атмосфера</p>
-          <h2 class="section-title reveal">Красота, которую<br>хочется <em>чувствовать</em></h2>
+          <p class="eyebrow reveal">Атмосфера и работы</p>
+          <h2 class="section-title reveal">Интерьер и результат,<br>которым хочется <em>делиться</em></h2>
         </div>
         <p class="section-lead reveal">
           Светлый интерьер, спокойные детали и место, в котором приятно замедлиться.
+          Для максимального доверия добавьте сюда фото реальных работ мастеров — стрижки, окрашивания, маникюр.
         </p>
       </div>
 
@@ -1239,7 +1434,71 @@
       </div>
     </section>
 
-    <!-- BOOKING -->
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Отзывы</p>
+        <h2 class="section-title">Нам важно, чтобы<br>вам хотелось вернуться</h2>
+        <p class="section-lead">Ниже — место для реальных отзывов клиентов. Перед публикацией вставьте 3–6 отзывов из Яндекс Карт, 2ГИС, VK или Telegram.</p>
+      </div>
+      <div class="reviews-grid">
+        <article class="review-card reveal">
+          <div class="review-stars" aria-label="Оценка">★★★★★</div>
+          <p class="review-text">«[Текст реального отзыва клиента №1]»</p>
+          <p class="review-author">[Имя клиента]</p>
+          <p class="review-source">Источник: [Яндекс Карты / 2ГИС / VK]</p>
+        </article>
+        <article class="review-card reveal">
+          <div class="review-stars" aria-label="Оценка">★★★★★</div>
+          <p class="review-text">«[Текст реального отзыва клиента №2]»</p>
+          <p class="review-author">[Имя клиента]</p>
+          <p class="review-source">Источник: [Яндекс Карты / 2ГИС / VK]</p>
+        </article>
+        <article class="review-card reveal">
+          <div class="review-stars" aria-label="Оценка">★★★★★</div>
+          <p class="review-text">«[Текст реального отзыва клиента №3]»</p>
+          <p class="review-author">[Имя клиента]</p>
+          <p class="review-source">Источник: [Яндекс Карты / 2ГИС / VK]</p>
+        </article>
+      </div>
+      <div class="reviews-actions reveal">
+        <!-- TODO: заменить ссылку на реальную страницу отзывов -->
+        <a class="btn btn-outline" href="https://yandex.ru/maps/?text=%D0%A1%D1%82%D1%83%D0%B4%D0%B8%D1%8F%2032%20%D0%9A%D0%BB%D0%B8%D0%BD%D1%86%D1%8B%20%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0%2070" target="_blank" rel="noopener">Смотреть салон на карте</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container faq-layout">
+      <div class="section-head reveal">
+        <p class="eyebrow">Частые вопросы</p>
+        <h2 class="section-title">Перед визитом</h2>
+        <p class="section-lead">Короткие ответы на вопросы, которые чаще всего задают перед записью.</p>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>Как записаться?</summary>
+          <p>Оставьте заявку на сайте или позвоните по телефону <a href="tel:+79003582089">+7 (900) 358-20-89</a>. Мы уточним детали и подтвердим удобное время.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Сколько стоит услуга?</summary>
+          <p>Базовые цены указаны в разделе «Услуги и цены». Итоговая стоимость окрашивания и сложных услуг зависит от длины и густоты волос — мастер подскажет точную цену на консультации.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Какие услуги есть в студии?</summary>
+          <p>Женские, мужские и детские стрижки, окрашивание, уход за волосами, маникюр, педикюр, оформление бровей и макияж. Если нужной услуги нет в списке — уточните по телефону.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Где вы находитесь?</summary>
+          <p>г. Клинцы, ул. Гагарина, 70, 1 этаж. Ежедневно с 10:00 до 18:00. Внизу страницы есть карта и кнопка для построения маршрута.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
     <section class="section section-paper" id="booking">
       <div class="section-head">
         <div>
@@ -1401,7 +1660,7 @@
           </div>
           <div class="form-actions">
             <button type="button" class="btn btn-primary" id="bookingSubmitBtn" onclick="return window.__submitBooking ? window.__submitBooking(event) : false;">Отправить заявку</button>
-            <p class="form-hint">Нажимая кнопку, вы соглашаетесь на обработку данных для связи по записи.</p>
+            <p class="form-hint">Нажимая кнопку, вы соглашаетесь на обработку персональных данных для связи по записи. <a class="policy-link" href="#" data-owner-link="privacy">Политика конфиденциальности</a> (добавить документ перед публикацией).</p>
           </div>
           <div class="form-success" id="formSuccess" role="status" aria-live="polite">
             <div class="form-success-icon">✓</div>
@@ -1467,6 +1726,26 @@
             <a class="btn btn-outline" href="https://yandex.ru/maps/?text=%D0%9A%D0%BB%D0%B8%D0%BD%D1%86%D1%8B%2C%20%D1%83%D0%BB.%20%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0%2C%2070" target="_blank" rel="noopener">Построить маршрут</a>
           </div>
 
+          <p class="contact-socials-label">Написать в мессенджер</p>
+          <div class="contact-messengers">
+            <a class="messenger-link" href="https://wa.me/79003582089" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+            <a class="messenger-link" href="https://t.me/+79003582089" target="_blank" rel="noopener" data-owner-link="telegram" aria-label="Написать в Telegram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9l20-7z"/></svg>
+              <span>Telegram</span>
+            </a>
+          </div>
+
+          <p class="contact-socials-label">Мы в соцсетях</p>
+          <div class="contact-messengers">
+            <!-- TODO: заменить # на реальные ссылки владельца -->
+            <a class="messenger-link messenger-link--soft" href="#" data-owner-link="vk" aria-label="ВКонтакте (добавить ссылку)"><span>VK</span></a>
+            <a class="messenger-link messenger-link--soft" href="#" data-owner-link="instagram" aria-label="Instagram (добавить ссылку)"><span>Instagram*</span></a>
+          </div>
+          <p class="contact-socials-note">*Соцсеть принадлежит компании Meta, деятельность которой запрещена в РФ. Укажите актуальные ссылки перед публикацией.</p>
+
           <p class="policy-note">Стоимость и свободное время лучше уточнять по телефону — подскажем и подберём удобный вариант.</p>
         </div>
 
@@ -1496,16 +1775,43 @@
         <a href="#about">О студии</a>
           <a href="#services">Услуги</a>
         <a href="#gallery">Атмосфера</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">Вопросы</a>
         <a href="#contacts">Контакты</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Студия 32, Клинцы</span>
-      <span><a class="footer-phone" href="tel:+79003582089">+7 (900) 358-20-89</a> · ул. Гагарина, 70</span>
+      <span><a class="footer-phone" href="tel:+79003582089">+7 (900) 358-20-89</a> · ул. Гагарина, 70 · ежедневно 10:00–18:00</span>
+    </div>
+    <div class="footer-legal">
+      <!-- TODO: заполнить реквизиты перед публикацией -->
+      <span>ИП/ООО «__________», ИНН __________, ОГРНИП/ОГРН __________</span>
+      <div class="footer-legal-links">
+        <a class="policy-link" href="#" data-owner-link="privacy-footer">Политика конфиденциальности</a>
+        <a class="policy-link" href="#" data-owner-link="consent">Согласие на обработку персональных данных</a>
+      </div>
     </div>
   </footer>
 
+  <!-- Mobile sticky CTA -->
+  <div class="mobile-cta" aria-label="Быстрые действия">
+    <a class="mobile-cta-btn mobile-cta-btn--primary" href="#booking">Записаться</a>
+    <a class="mobile-cta-btn" href="tel:+79003582089">Позвонить</a>
+  </div>
+
   <script>
+// Placeholder links are disabled until the owner supplies real URLs/documents
+    document.querySelectorAll('[data-owner-link]').forEach(function(a){
+      var href = (a.getAttribute('href') || '').trim();
+      if (!href || href === '#') {
+        a.addEventListener('click', function(e){ e.preventDefault(); alert('Эта ссылка будет добавлена владельцем салона перед публикацией.'); });
+        a.style.opacity = '0.55';
+        a.style.cursor = 'default';
+        a.title = 'Добавьте ссылку перед публикацией';
+      }
+    });
+
     // Header scroll
     const header = document.getElementById('siteHeader');
     const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
